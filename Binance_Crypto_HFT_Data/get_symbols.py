@@ -1,7 +1,7 @@
 """Download every symbol listed for Binance on CryptoHFTData (all data types).
 
-Saves one Parquet file per exchange ID to the shared Data/ folder
-at the top of the repo, e.g. Data/<exchange>_symbols.parquet.
+Saves one Parquet file per exchange ID to the shared Data/Exchange_Wise_Instruments_List/ folder
+at the top of the repo, e.g. <exchange>_symbols.parquet.
 Run: python3 get_symbols.py
 """
 import json
@@ -13,7 +13,7 @@ import pyarrow.parquet as pq
 
 API_URL = "https://api.cryptohftdata.com/v1/symbols"
 EXCHANGES = ["binance_spot", "binance_futures"]
-DATA_DIR = Path(__file__).resolve().parent.parent / "Data"
+DATA_DIR = Path(__file__).resolve().parent.parent / "Data" / "Exchange_Wise_Instruments_List"
 
 
 def get_symbols(exchange):
