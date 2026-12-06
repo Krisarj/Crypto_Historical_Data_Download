@@ -5,7 +5,7 @@ merged into one daily file, and written with Vortex "compact" compression:
 
     <output>/<Exchange>/<Spot|Futures>/<Dataset>/<YYYY-MM-DD>/<SYMBOL>.vortex
 
-The default output is the external drive: /Volumes/krisarj/Crypto_HFT_Data
+The default output is the external drive: /Volumes/krisarj/cripto_data
 
 Nothing is dropped: every row and column is kept. Price/quantity-like columns that the
 source stores as decimal text (e.g. "93123.40") are stored as exact decimals
@@ -39,7 +39,7 @@ import vortex as vx
 
 API = "https://api.cryptohftdata.com/v1"
 ROOT = Path(__file__).resolve().parent
-DEFAULT_OUTPUT = Path("/Volumes/krisarj/Crypto_HFT_Data")
+DEFAULT_OUTPUT = Path("/Volumes/krisarj/cripto_data")
 
 # API exchange id -> (folder, market). Lighter uses one id for both markets (split by symbol).
 EXCHANGES = {
