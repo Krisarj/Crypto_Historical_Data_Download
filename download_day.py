@@ -236,7 +236,7 @@ def run_job(exchange, dataset, symbol, date, data):
             size = download(f"{exchange}/{date}/{hour}/{symbol}_{dataset}.parquet", dest)
             return dest if size else None
 
-        with ThreadPoolExecutor(6) as pool:
+        with ThreadPoolExecutor(24) as pool:  # all 24 hours at once: storage latency, not bandwidth, is the limit
             files = [f for f in pool.map(fetch, HOURS) if f is not None]
         if not files:
             return {"status": "no_data", "in": 0, "out": 0, "rows": 0}
