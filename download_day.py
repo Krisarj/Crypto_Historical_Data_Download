@@ -294,6 +294,20 @@ def main():
             if args.limit_symbols:
                 syms = syms[: args.limit_symbols]
             jobs += [(ex, ds, s, args.date, str(data)) for s in syms]
+    # symbols that an earlier run found to have no data that day: don't re-ask 24 hours each
+    if log_path.exists():
+        no_data = set()
+        for line in log_path.read_text().splitlines():
+            r = json.loads(line)
+            key = (r["exchange"], r["dataset"], r["symbol"])
+            if r["status"] == "no_data":
+                no_data.add(key)
+            else:
+                no_data.discard(key)
+        before = len(jobs)
+        jobs = [j for j in jobs if (j[0], j[1], j[2]) not in no_data]
+        if before != len(jobs):
+            print(f"skipping {before - len(jobs)} symbols already known to have no data", flush=True)
     print(f"{len(jobs)} symbol/dataset jobs for {args.date}", flush=True)
 
     totals = {"ok": 0, "skipped": 0, "no_data": 0, "error": 0, "in": 0, "out": 0}
