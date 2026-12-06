@@ -1,0 +1,2 @@
+pyarrow>=24
+vortex-data>=0.96

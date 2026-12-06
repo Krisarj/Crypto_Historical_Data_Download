@@ -1,1 +1,8 @@
 .env
+.venv/
+# downloaded market data is far too large for GitHub
+*.vortex
+*.vortex.part
+Data/_tmp/
+Data/_logs/
+__pycache__/
